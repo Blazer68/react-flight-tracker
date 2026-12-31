@@ -195,8 +195,11 @@ export class OpenSkyAPIService extends Service implements IOpenSkyAPIService {
 
     if (this.hasCredentials) {
 
-      this.getRequestInit.mode = 'cors';
-      this.getRequestInit.credentials = 'omit';
+      this.getRequestInit = this.restService.getDefaultRequestInit('GET');
+this.getRequestInit.mode = 'cors';
+this.getRequestInit.credentials = 'omit';
+this.hasCredentials = !!this.clientId && !!this.clientSecret;
+      
 
       this.restService.setAuthorization(async () => {
         const token = await this.getAccessToken();
