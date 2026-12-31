@@ -4,6 +4,7 @@ import svgr from 'vite-plugin-svgr'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/react-flight-tracker/',
   plugins: [
     react(),
     svgr({
@@ -23,11 +24,11 @@ export default defineConfig({
       '/oskytokenapi': {
         target: 'http://localhost:3001',
         changeOrigin: true,
-        secure: false
-      }
+        secure: false,
+      },
     },
   },
   build: {
-    chunkSizeWarningLimit: 2100
+    chunkSizeWarningLimit: 2100,
   },
 })
